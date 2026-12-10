@@ -1,6 +1,7 @@
 ﻿using NLog;
 using SoundMist.Helpers;
 using SoundMist.Models.SoundCloud;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
@@ -15,9 +16,9 @@ namespace SoundMist.Models
 
         private readonly SoundCloudQueries _queries = queries;
 
-        private readonly Dictionary<long, Track> _tracks = [];
-        private readonly Dictionary<long, User> _users = [];
-        private readonly Dictionary<long, Playlist> _playlists = [];
+        private readonly ConcurrentDictionary<long, Track> _tracks = [];
+        private readonly ConcurrentDictionary<long, User> _users = [];
+        private readonly ConcurrentDictionary<long, Playlist> _playlists = [];
 
         public void AddTrack(Track track) => _tracks[track.Id] = track;
 
@@ -56,7 +57,7 @@ namespace SoundMist.Models
                     if (token.IsCancellationRequested)
                         return [];
 
-                    _tracks.Add(track.Id, track);
+                    _tracks.TryAdd(track.Id, track);
                 }
             }
 
@@ -135,10 +136,10 @@ namespace SoundMist.Models
                     if (playlist == null)
                     {
                         _logger.Warn("Cache failed retrieving playlist <{item}>: {errorMessage}", item, errorMessage);
-                        _playlists.Add(item, Playlist.CreateDeletedPlaylist(item));
+                        _playlists.TryAdd(item, Playlist.CreateDeletedPlaylist(item));
                     }
                     else
-                        _playlists.Add(playlist.Id, playlist);
+                        _playlists.TryAdd(playlist.Id, playlist);
                 }
             }
 
