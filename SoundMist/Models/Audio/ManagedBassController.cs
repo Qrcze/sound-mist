@@ -54,7 +54,7 @@ namespace SoundMist.Models.Audio
                     return;
 
                 var b = Bass.ChannelSeconds2Bytes(_musicChannel, value);
-                if (b == 0)
+                if (Bass.LastError != Errors.OK)
                     _logger.Error("Couldn't convert seconds to bytes; {e}", Bass.LastError);
                 else
                     Bass.ChannelSetPosition(_musicChannel, b);
