@@ -47,8 +47,9 @@ public class UserTabData : ObservableObject
 public partial class UserInfoViewModel : ViewModelBase
 {
     private static readonly Logger _logger = LogManager.GetCurrentClassLogger();
+    private static readonly User _dummyUser = User.CreateDummyUser();
 
-    [ObservableProperty] private User _user = User.CreateDummyUser();
+    [ObservableProperty] private User _user = _dummyUser;
     [ObservableProperty] private bool _loadingView;
     [ObservableProperty] private bool _showFullImage;
 
@@ -232,7 +233,7 @@ public partial class UserInfoViewModel : ViewModelBase
             return;
 
         LoadingView = true;
-        User = null;
+        User = _dummyUser;
         ShowFullImage = false;
 
         All.Clear();

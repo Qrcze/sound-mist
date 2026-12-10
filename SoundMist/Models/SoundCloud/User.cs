@@ -193,7 +193,7 @@ namespace SoundMist.Models.SoundCloud
             var user = new User
             {
                 FullName = "John Soundcloud",
-                Username = "Dummy User",
+                Username = "",
                 AvatarUrl = DefaultSoundcloudAvatarLink
             };
             return user;

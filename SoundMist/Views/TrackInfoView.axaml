@@ -145,7 +145,7 @@
 
 					<TextBox Margin="5" IsReadOnly="True" Text="{Binding Track.Description}" IsVisible="{Binding Track.Description, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" TextWrapping="Wrap" />
 
-					<Separator Margin="15" IsVisible="{Binding Track.CommentCount}" />
+					<Separator Margin="15" IsVisible="{Binding Track.HasComments}" />
 
 					<ListBox ItemsSource="{Binding Comments}" Background="Transparent">
 						<ListBox.ItemTemplate>

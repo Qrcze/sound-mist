@@ -237,6 +237,8 @@ namespace SoundMist.Models.SoundCloud
         [JsonPropertyName("comment_count")]
         public int? CommentCount { get; set; } //for whatever reason some of these fields can be null
 
+        public bool HasComments => CommentCount.HasValue && CommentCount.Value > 0;
+
         [JsonPropertyName("commentable")]
         public bool? Commentable { get; set; }
 
